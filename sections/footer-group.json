@@ -189,6 +189,7 @@
           "blocks": {
             "text_Sh1Txt": {
               "type": "text",
+              "disabled": true,
               "name": "t:names.heading",
               "settings": {
                 "text": "<p>Comprando desde $2000: envío gratis en Montevideo y $80 al interior.</p>",
