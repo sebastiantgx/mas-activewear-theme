@@ -189,6 +189,7 @@
           "blocks": {
             "text_Sh1Txt": {
               "type": "text",
+              "disabled": true,
               "name": "t:names.heading",
               "settings": {
                 "text": "<p>Envío gratis en Montevideo.</p>",

@@ -13,6 +13,7 @@
   "sections": {
     "header_announcements_9jGBFp": {
       "type": "header-announcements",
+      "disabled": true,
       "blocks": {
         "announcement_K3XkTy": {
           "type": "_announcement",
@@ -31,6 +32,7 @@
         },
         "announcement_BxgCk9": {
           "type": "_announcement",
+          "disabled": true,
           "settings": {
             "text": "<strong>ENVÍO GRATIS EN MONTEVIDEO</strong>",
             "link": "",
