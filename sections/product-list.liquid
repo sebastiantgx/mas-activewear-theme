@@ -95,6 +95,48 @@
   {% endcapture %}
 
   {% liquid
+    # Pinned cards: "handle|Color" pairs from the section setting go first, in that order. Everything else keeps the round-robin order.
+    if section.settings.pinned_cards != blank
+      assign pin_rules = section.settings.pinned_cards | split: ','
+      assign all_items = list_items | strip | remove_first: '<!--@list/split-->' | split: '<!--@list/split-->'
+      assign pinned_items = '' | split: ','
+      assign rest_items = '' | split: ','
+      assign matched = '|'
+      for rule in pin_rules
+        assign rule_parts = rule | split: '|'
+        assign pin_handle = rule_parts[0] | strip
+        assign pin_color = rule_parts[1] | strip
+        assign url_marker = '/products/' | append: pin_handle | append: '?variant='
+        assign color_marker = 'data-product-color="' | append: pin_color | append: '"'
+        for item in all_items
+          assign item_key = '|' | append: forloop.index0 | append: '|'
+          unless matched contains item_key
+            if item contains url_marker and item contains color_marker
+              assign matched = matched | append: forloop.index0 | append: '|'
+              assign one_item = item | split: '@@none@@'
+              assign pinned_items = pinned_items | concat: one_item
+            endif
+          endunless
+        endfor
+      endfor
+      for item in all_items
+        assign item_key = '|' | append: forloop.index0 | append: '|'
+        unless matched contains item_key
+          assign one_item = item | split: '@@none@@'
+          assign rest_items = rest_items | concat: one_item
+        endunless
+      endfor
+      assign final_items = pinned_items | concat: rest_items
+      capture list_items
+        for item in final_items
+          echo '<!--@list/split-->'
+          echo item
+        endfor
+      endcapture
+    endif
+  %}
+
+  {% liquid
     # Every item is preceded by the split marker, so drop the leading one before splitting.
     # Per-color cards make the item count differ from max_products, so slide_count follows the real count.
     assign list_items_array = list_items | strip | remove_first: '<!--@list/split-->' | split: '<!--@list/split-->'
@@ -168,6 +210,12 @@
       "label": "t:settings.carousel_on_mobile",
       "default": false,
       "visible_if": "{{ section.settings.layout_type != 'carousel' }}"
+    },
+    {
+      "type": "text",
+      "id": "pinned_cards",
+      "label": "Tarjetas al principio (producto|Color, separadas por coma)",
+      "default": "short-v|Blanco, oxford|Black, calza|Brown, oxford|Blanco, top-bra|Navy, short-v|Black, top-bra|Blanco, oxford|Navy, calza|Navy, oxford|Brown, short-v|Brown"
     },
     {
       "type": "range",
