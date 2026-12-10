@@ -119,8 +119,17 @@
         endif
         assign sw_image = sw_media.preview_image
       -%}
+      {%- liquid
+        assign sw_light = false
+        if swatch_color.swatch.color
+          assign sw_bright = swatch_color.swatch.color | color_brightness
+          if sw_bright > 220
+            assign sw_light = true
+          endif
+        endif
+      -%}
       <a
-        class="color-card__swatch%%CLS%%"
+        class="color-card__swatch{% if sw_light %} color-card__swatch--light{% endif %}%%CLS%%"
         href="{{ product.url | split: '?' | first }}?variant={{ sw_variant.id }}"
         style="
           {%- if swatch_color.swatch.image -%}
@@ -386,6 +395,12 @@
     {%- endif -%}
   {%- endif -%}
 {%- endfor -%}
+
+<style>
+  .color-card__swatch.color-card__swatch--light {
+    box-shadow: inset 0 0 0 1.5px rgb(0 0 0);
+  }
+</style>
 
 {% stylesheet %}
   /* Per-color product cards: category line, swatches and the larger desktop type. Phones keep the compact sizes for now. */
