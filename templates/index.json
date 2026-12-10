@@ -406,7 +406,7 @@
             "button_DMeCdK": {
               "type": "button",
               "settings": {
-                "label": "Ver colecciones",
+                "label": "Ver tienda",
                 "link": "shopify://collections",
                 "open_in_new_tab": false,
                 "style_class": "button-custom",
@@ -567,7 +567,7 @@
             "button_krfQ7U": {
               "type": "button",
               "settings": {
-                "label": "Ver tienda",
+                "label": "Ver todo",
                 "link": "shopify://collections/all",
                 "open_in_new_tab": false,
                 "style_class": "button-custom",
