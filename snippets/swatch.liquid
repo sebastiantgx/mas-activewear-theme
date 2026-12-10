@@ -23,6 +23,10 @@
     assign swatch_value = 'url(' | append: swatch_image_url | append: ')'
   elsif swatch.color
     assign swatch_value = 'rgb(' | append: swatch.color.rgb | append: ')'
+    assign swatch_brightness = swatch.color | color_brightness
+    if swatch_brightness > 220
+      assign extra_classes = extra_classes | append: ' swatch--light'
+    endif
   endif
 
   case mode
@@ -50,3 +54,9 @@
 {%- if label != blank -%}
   <span class="visually-hidden">{{ label }}</span>
 {%- endif -%}
+
+<style>
+  .swatch.swatch--light {
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.55);
+  }
+</style>
