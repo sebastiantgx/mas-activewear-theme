@@ -1,0 +1,80 @@
+{%- doc -%}
+  Size guide content (table + "Nuestras modelos"), shared by the product popup (size-guide) and the Guía de talles page.
+  Edit measurements and models here only.
+
+  @param {string} kind - 'tops' (tops y remeras) or 'bottoms' (shorts y calzas)
+{%- enddoc -%}
+{%- liquid
+  # Rows are "talle|col1|col2" separated by ";" (cm)
+  assign tops_rows = 'S|88;M|92;L|96'
+  assign bottoms_rows = 'S|64|90;M|68|94;L|72|98'
+  # Models: "archivo|nombre interno|talle top|talle short/calza|altura|busto|cintura|cadera"
+  assign models_data = 'SHOOTING_MAS_13236_60333f82-33d7-41fe-b8df-1688f8df7f3b.jpg|Modelo 1|S|S|1,70 m|82|62|90;SHOOTING_MAS_13169_811fe2d9-c60a-4a48-9bbb-780a18d5d091.jpg|Modelo 2|M|M|1,75 m|84|63|98;SHOOTING_MAS_13198.jpg|Modelo 3|L|L|1,71 m|100|70|110'
+
+  if kind == 'tops'
+    assign rows = tops_rows
+    assign col_1 = 'Busto'
+    assign col_2 = ''
+  else
+    assign rows = bottoms_rows
+    assign col_1 = 'Cintura'
+    assign col_2 = 'Cadera'
+  endif
+  assign rows_array = rows | split: ';'
+  assign models = models_data | split: ';'
+-%}
+<table class="size-guide__table">
+  <thead>
+    <tr>
+      <th scope="col">Talle</th>
+      <th scope="col">{{ col_1 }} (cm)</th>
+      {%- if col_2 != blank -%}<th scope="col">{{ col_2 }} (cm)</th>{%- endif -%}
+    </tr>
+  </thead>
+  <tbody>
+    {%- for row in rows_array -%}
+      {%- assign cells = row | split: '|' -%}
+      <tr>
+        <th scope="row">{{ cells[0] }}</th>
+        <td>{{ cells[1] }}</td>
+        {%- if col_2 != blank -%}<td>{{ cells[2] }}</td>{%- endif -%}
+      </tr>
+    {%- endfor -%}
+  </tbody>
+</table>
+
+<div class="size-guide__models">
+  <h3 class="size-guide__models-title">Nuestras modelos</h3>
+  <ul class="size-guide__models-list">
+    {%- for m in models -%}
+      {%- assign d = m | split: '|' -%}
+      <li class="size-guide__model">
+        {%- assign img = images[d[0]] -%}
+        {%- if img != blank -%}
+          {{ img | image_url: width: 480 | image_tag: loading: 'lazy', alt: d[1], class: 'size-guide__model-img', widths: '240, 360, 480', sizes: '(min-width: 750px) 200px, 30vw' }}
+        {%- endif -%}
+        <p class="size-guide__model-name">Altura {{ d[4] }}</p>
+        {%- if kind == 'tops' -%}
+          <p class="size-guide__model-size">Usa talle {{ d[2] }}</p>
+          <p class="size-guide__model-meta">Busto {{ d[5] }} cm</p>
+        {%- else -%}
+          <p class="size-guide__model-size">Usa talle {{ d[3] }}</p>
+          <p class="size-guide__model-meta">Cintura {{ d[6] }} · Cadera {{ d[7] }} cm</p>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+<style>
+  .size-guide__table { width: 100%; border-collapse: collapse; font-family: var(--font-body--family); font-weight: 400; color: var(--color-foreground); }
+  .size-guide__table th, .size-guide__table td { padding: var(--padding-sm, 0.5rem) var(--padding-md, 0.75rem); text-align: start; border-block-end: 1px solid var(--color-border); font-weight: 400; }
+  .size-guide__table thead th { background-color: rgb(var(--color-foreground-rgb) / var(--opacity-5, 0.05)); color: var(--color-foreground-muted); }
+  .size-guide__models { margin-block-start: 2rem; }
+  .size-guide__models .size-guide__models-title { margin: 0 0 0.75rem; font-family: var(--font-body--family); font-size: 1rem; line-height: 1.3; font-weight: 500; color: var(--color-foreground); }
+  .size-guide__models-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+  .size-guide__model { margin: 0; padding: 0; }
+  .size-guide__model-img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; margin-block-end: 0.5rem; }
+  .size-guide__model p { margin: 0; font-family: var(--font-body--family); font-size: 0.8125rem; line-height: 1.35; color: var(--color-foreground); }
+  .size-guide__model .size-guide__model-name { font-weight: 500; }
+  .size-guide__model .size-guide__model-meta { color: var(--color-foreground-muted); }
+</style>

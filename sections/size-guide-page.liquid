@@ -1,0 +1,35 @@
+<div class="section page-width size-guide-page">
+  <h1 class="size-guide-page__title">{{ page.title }}</h1>
+  {%- if page.content != blank -%}
+    <div class="size-guide-page__intro rte">{{ page.content }}</div>
+  {%- endif -%}
+
+  <div class="size-guide-page__grid">
+    <section class="size-guide-page__part">
+      <h2 class="size-guide-page__subtitle">Tops y remeras</h2>
+      {% render 'size-guide-body', kind: 'tops' %}
+    </section>
+    <section class="size-guide-page__part">
+      <h2 class="size-guide-page__subtitle">Shorts y calzas</h2>
+      {% render 'size-guide-body', kind: 'bottoms' %}
+    </section>
+  </div>
+</div>
+
+<style>
+  .size-guide-page { padding-block: 40px 80px; }
+  .size-guide-page__title { margin: 0 0 1.5rem; }
+  .size-guide-page__intro { margin-block-end: 2rem; max-width: 60ch; }
+  .size-guide-page__grid { display: grid; gap: 3rem; }
+  .size-guide-page__subtitle { margin: 0 0 1rem; font-size: 1.375rem; }
+  @media screen and (min-width: 990px) {
+    .size-guide-page__grid { grid-template-columns: 1fr 1fr; gap: 4rem; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Guía de talles",
+  "settings": []
+}
+{% endschema %}
