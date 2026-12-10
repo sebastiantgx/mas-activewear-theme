@@ -2,11 +2,11 @@
 
 {% liquid
   # Shopify lists the store's collections alphabetically by title. The "first collection" setting pins one to the front.
-  assign section_collections = collections
+  assign section_collections = collections | reject: "handle", "all"
   if section.settings.first_collection != blank
     assign first_handle = section.settings.first_collection.handle
     assign first_collection_list = collections | where: 'handle', first_handle
-    assign rest_collections = collections | reject: 'handle', first_handle
+    assign rest_collections = collections | reject: 'handle', first_handle | reject: 'handle', 'all'
     assign section_collections = first_collection_list | concat: rest_collections
   endif
   assign max_items = 20
