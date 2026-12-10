@@ -366,27 +366,11 @@
             "padding-inline-end": 0
           },
           "blocks": {
-            "text_LWt8Pz": {
-              "type": "text",
+            "liquid_NlTtl": {
+              "type": "custom-liquid",
+              "name": "Título newsletter MAS+",
               "settings": {
-                "text": "<p>Sumate a la comunidad MAS+.</p>",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "center",
-                "type_preset": "h4",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "custom_liquid": "{%- assign lg = settings.logo_inverse -%}<h4 class=\"mas-nl-title\">Sumate a la comunidad <span class=\"mas-nl-logo\" role=\"img\" aria-label=\"MAS+\" style=\"--lg: url('{{ lg | image_url: height: 160 }}'); --ar: {{ lg.aspect_ratio }}\"></span></h4><style>.mas-nl-title{margin:0;width:100%;text-align:center;font-family:var(--font-body--family);font-size:var(--font-size--h4);font-weight:var(--font-h4--weight);line-height:1.3}.mas-nl-logo{display:inline-block;height:1.5em;width:calc(1.5em * var(--ar));margin-left:-.25em;background:currentColor;-webkit-mask:var(--lg) center/contain no-repeat;mask:var(--lg) center/contain no-repeat;mask-mode:luminance;vertical-align:-0.45em}</style>"
               },
               "blocks": {}
             },
@@ -440,7 +424,7 @@
             }
           },
           "block_order": [
-            "text_LWt8Pz",
+            "liquid_NlTtl",
             "text_f9CFLH",
             "email_signup_AiJKmj"
           ]
