@@ -54,7 +54,7 @@
               "type": "text",
               "name": "t:names.text",
               "settings": {
-                "text": "<p>Colecciones</p>",
+                "text": "<p>Nuestros productos</p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "center",
