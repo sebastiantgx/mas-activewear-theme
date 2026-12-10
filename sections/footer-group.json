@@ -247,7 +247,7 @@
             "menu_Ex1Mnu": {
               "type": "menu",
               "settings": {
-                "menu": "main-menu",
+                "menu": "footer-explorar",
                 "heading": "Explorar",
                 "menu_spacing": 8,
                 "heading_preset": "h5",
