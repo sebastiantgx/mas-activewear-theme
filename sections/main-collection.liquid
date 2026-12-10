@@ -84,7 +84,7 @@
         # Cards of one product are not left contiguous, unless the shopper picked a sort order: then the order is respected as is
         assign interleave_cards = false
         assign max_eager_cards = null
-        if collection.sort_by == blank or collection.sort_by == collection.default_sort_by
+        if collection.handle != 'all' and collection.sort_by == blank or collection.handle != 'all' and collection.sort_by == collection.default_sort_by
           assign interleave_cards = true
           # Interleaved, only the first card of each product is near the top; otherwise all of a product's cards are
           assign max_eager_cards = 1
