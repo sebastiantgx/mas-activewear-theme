@@ -93,7 +93,7 @@
               {%- if img != blank -%}
                 {{ img | image_url: width: 480 | image_tag: loading: 'lazy', alt: d[1], class: 'size-guide__model-img', widths: '240, 360, 480', sizes: '(min-width: 750px) 200px, 30vw' }}
               {%- endif -%}
-              <p class="size-guide__model-name">{{ d[1] }}{% if d[4] != '-' %} · {{ d[4] }}{% endif %}</p>
+              <p class="size-guide__model-name">Altura {{ d[4] }}</p>
               {%- if col_1 == 'Busto' -%}
                 <p class="size-guide__model-size">Usa talle {{ d[2] }}</p>
                 <p class="size-guide__model-meta">Busto {{ d[5] }} cm</p>
