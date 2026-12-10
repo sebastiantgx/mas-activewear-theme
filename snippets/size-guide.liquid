@@ -9,7 +9,7 @@
     SAMPLE DATA (cm) - replace with the real measurements.
     Rows are "size|col1|col2" separated by ";".
   endcomment
-  assign tops_rows = 'S|88|60;M|92|62;L|96|64'
+  assign tops_rows = 'S|88;M|92;L|96'
   assign bottoms_rows = 'S|64|90;M|68|94;L|72|98'
 
   assign product_type = product_resource.type | strip | downcase
@@ -18,7 +18,7 @@
     when 'tops', 'remeras'
       assign rows = tops_rows
       assign col_1 = 'Busto'
-      assign col_2 = 'Largo'
+      assign col_2 = ''
     when 'shorts', 'calzas'
       assign rows = bottoms_rows
       assign col_1 = 'Cintura'
@@ -64,7 +64,7 @@
           <tr>
             <th scope="col">Talle</th>
             <th scope="col">{{ col_1 }} (cm)</th>
-            <th scope="col">{{ col_2 }} (cm)</th>
+            {%- if col_2 != blank -%}<th scope="col">{{ col_2 }} (cm)</th>{%- endif -%}
           </tr>
         </thead>
         <tbody>
@@ -73,7 +73,7 @@
             <tr>
               <th scope="row">{{ cells[0] }}</th>
               <td>{{ cells[1] }}</td>
-              <td>{{ cells[2] }}</td>
+              {%- if col_2 != blank -%}<td>{{ cells[2] }}</td>{%- endif -%}
             </tr>
           {%- endfor -%}
         </tbody>
