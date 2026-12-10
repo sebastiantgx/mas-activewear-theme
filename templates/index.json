@@ -52,29 +52,11 @@
             "padding-inline-end": 0
           },
           "blocks": {
-            "text_Hd1Lne": {
-              "type": "text",
-              "name": "t:names.heading",
+            "liquid_HeroTtl": {
+              "type": "custom-liquid",
+              "name": "Título MAS+",
               "settings": {
-                "text": "<p>+Estilo<br>+Confort</p>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h2",
-                "font": "var(--font-heading--family)",
-                "font_size": "",
-                "line_height": "tight",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "#ffffff",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "custom_liquid": "{%- assign lg = settings.logo_inverse -%}<h2 class=\"h2 mas-hero-title\"><span class=\"mas-hero-logo\" role=\"img\" aria-label=\"MAS+\" style=\"--lg: url('{{ lg | image_url: height: 240 }}'); --ar: {{ lg.aspect_ratio }}\"></span> que ropa<br>para entrenar</h2><style>.mas-hero-title{color:#fff;margin:0;line-height:1.05 !important;font-family:var(--font-heading--family);font-weight:var(--font-h2--weight);font-size:clamp(2.4rem,5.6vw,5.25rem) !important;letter-spacing:var(--font-h2--letter-spacing)}.mas-hero-logo{display:inline-block;height:.95em;width:calc(.95em * var(--ar));background:#fff;-webkit-mask:var(--lg) center/contain no-repeat;mask:var(--lg) center/contain no-repeat;mask-mode:luminance;vertical-align:-0.12em}</style>"
               },
               "blocks": {}
             },
@@ -82,7 +64,7 @@
               "type": "text",
               "name": "t:names.heading",
               "settings": {
-                "text": "<p>El calce ideal para acompañarte en cada movimiento</p>",
+                "text": "<p>Calce perfecto, tela suave, diseño rioplatense.</p>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -106,7 +88,7 @@
             }
           },
           "block_order": [
-            "text_Hd1Lne",
+            "liquid_HeroTtl",
             "text_Sb1Ttl"
           ]
         },
