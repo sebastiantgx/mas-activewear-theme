@@ -349,7 +349,7 @@
                 "text_8qr3Gy": {
                   "type": "text",
                   "settings": {
-                    "text": "<h3>Hecho para moverte.</h3>",
+                    "text": "<h3>Diseño rioplatense.</h3>",
                     "width": "fit-content",
                     "max_width": "normal",
                     "alignment": "center",
@@ -375,7 +375,7 @@
                   "type": "text",
                   "name": "t:names.heading",
                   "settings": {
-                    "text": "<p>Descubre nuestra variedad de calzas, tops y shorts pensados para entrenar.</p>",
+                    "text": "<p>Activewear para el ritmo de todos los días.</p>",
                     "width": "fit-content",
                     "max_width": "narrow",
                     "alignment": "center",
@@ -510,7 +510,7 @@
                 "text_tEBMVh": {
                   "type": "text",
                   "settings": {
-                    "text": "<h3>Comodidad en cada paso.</h3>",
+                    "text": "<h3>Para todo tu día.</h3>",
                     "width": "fit-content",
                     "max_width": "normal",
                     "alignment": "center",
@@ -536,7 +536,7 @@
                   "type": "text",
                   "name": "t:names.heading",
                   "settings": {
-                    "text": "<p>Prendas que se adaptan a tu cuerpo y acompañan tu ritmo.</p>",
+                    "text": "<p>Entrenás, salís, seguís. Tu ropa también.</p>",
                     "width": "fit-content",
                     "max_width": "narrow",
                     "alignment": "center",
