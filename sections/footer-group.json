@@ -39,14 +39,6 @@
             "padding-inline-end": 0
           },
           "blocks": {
-            "social_IgLnk": {
-              "type": "social-links",
-              "settings": {
-                "icon_color": "",
-                "instagram_url": "https://www.instagram.com/masactivewear"
-              },
-              "blocks": {}
-            },
             "logo_Br1Lgo": {
               "type": "logo",
               "name": "t:names.logo",
@@ -72,7 +64,7 @@
               "settings": {
                 "size": "pixel",
                 "percent_size": 100,
-                "pixel_size": 160,
+                "pixel_size": 24,
                 "custom_mobile_size": true,
                 "size_mobile": "pixel",
                 "percent_size_mobile": 100,
@@ -90,13 +82,13 @@
                 "vertical_alignment": "center",
                 "align_baseline": false,
                 "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
                 "gap": 12,
                 "width": "fill",
                 "custom_width": 100,
                 "width_mobile": "fill",
                 "custom_width_mobile": 100,
-                "height": "fit",
+                "height": "fill",
                 "custom_height": 100,
                 "background_media": "none",
                 "padding-block-start": 0,
@@ -105,6 +97,22 @@
                 "padding-inline-end": 0
               },
               "blocks": {
+                "social_IgLnk": {
+                  "type": "social-links",
+                  "settings": {
+                    "icon_color": "#57544a",
+                    "instagram_url": "https://www.instagram.com/masactivewear"
+                  },
+                  "blocks": {}
+                },
+                "css_FtBrand": {
+                  "type": "custom-liquid",
+                  "name": "Estilos footer marca",
+                  "settings": {
+                    "custom_liquid": "<style>.social-icons__wrapper:has(a[href*='instagram.com/masactivewear']){margin-top:12px}.social-icons__wrapper:has(a[href*='instagram.com/masactivewear']) .social-icons__icon-wrapper{width:30px;height:30px}.social-icons__wrapper:has(a[href*='instagram.com/masactivewear']) .social-icons__icon{width:30px;height:30px;color:#57544a}.social-icons__wrapper:has(a[href*='instagram.com/masactivewear']) a{color:#57544a}</style>"
+                  },
+                  "blocks": {}
+                },
                 "text_BrTtl": {
                   "type": "text",
                   "name": "t:names.heading",
@@ -160,15 +168,16 @@
               },
               "block_order": [
                 "text_BrTtl",
-                "text_Br1Tag"
+                "text_Br1Tag",
+                "social_IgLnk",
+                "css_FtBrand"
               ]
             }
           },
           "block_order": [
             "logo_Br1Lgo",
             "spacer_BrSp1",
-            "group_BrTxt",
-            "social_IgLnk"
+            "group_BrTxt"
           ]
         },
         "group_Ship1": {
