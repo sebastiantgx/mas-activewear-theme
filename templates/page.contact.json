@@ -78,6 +78,17 @@
     "form": {
       "type": "section",
       "blocks": {
+        "text_WaCnsl": {
+          "type": "text",
+          "settings": {
+            "text": "<p>¿Tenés alguna consulta? También podés escribirnos por WhatsApp al <a href=\"https://wa.me/59895868516\" target=\"_blank\">+598 95 868 516</a>.</p>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "center",
+            "type_preset": "rte"
+          },
+          "blocks": {}
+        },
         "contact_form_UwiCkQ": {
           "type": "contact-form",
           "settings": {
@@ -110,6 +121,7 @@
       },
       "block_order": [
         "contact_form_UwiCkQ"
+        ,"text_WaCnsl"
       ],
       "name": "t:names.contact_form",
       "settings": {
