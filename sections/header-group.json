@@ -32,7 +32,7 @@
         "announcement_Promo25": {
           "type": "_announcement",
           "settings": {
-            "text": "<strong>25% OFF DE LANZAMIENTO EN TODA LA TIENDA</strong>",
+            "text": "<strong>20% OFF DE LANZAMIENTO EN TODA LA TIENDA</strong>",
             "link": "",
             "font": "var(--font-subheading--family)",
             "font_size": "0.75rem",
