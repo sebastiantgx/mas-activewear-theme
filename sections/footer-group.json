@@ -39,6 +39,14 @@
             "padding-inline-end": 0
           },
           "blocks": {
+            "social_IgLnk": {
+              "type": "social-links",
+              "settings": {
+                "icon_color": "",
+                "instagram_url": "https://www.instagram.com/masactivewear"
+              },
+              "blocks": {}
+            },
             "logo_Br1Lgo": {
               "type": "logo",
               "name": "t:names.logo",
@@ -159,7 +167,8 @@
           "block_order": [
             "logo_Br1Lgo",
             "spacer_BrSp1",
-            "group_BrTxt"
+            "group_BrTxt",
+            "social_IgLnk"
           ]
         },
         "group_Ship1": {
