@@ -136,8 +136,16 @@
           {% endfor %}
         {% endcapture %}
 
+        {% liquid
+          assign group_by_color = false
+          if interleave_cards
+            if collection.handle == 'calzas' or collection.handle == 'top-bra' or collection.handle == 'short-v'
+              assign group_by_color = true
+            endif
+          endif
+        %}
         {% capture children %}
-          {% render 'interleave-color-cards', cards: product_cards, interleave: interleave_cards %}
+          {% render 'interleave-color-cards', cards: product_cards, interleave: interleave_cards, group_by_color: group_by_color %}
         {% endcapture %}
 
         {% render 'product-grid',

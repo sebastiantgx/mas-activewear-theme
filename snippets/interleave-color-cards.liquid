@@ -16,7 +16,42 @@
   {% render 'interleave-color-cards', cards: cards, interleave: true %}
 {%- enddoc -%}
 
-{%- if interleave -%}
+{%- if group_by_color -%}
+  {%- comment -%} MAS: cards grouped by color (all products of one color together), color order from the first product {%- endcomment -%}
+  {%- assign product_chunks = cards | split: '<!--@product/split-->' -%}
+  {%- assign color_order = '' -%}
+  {%- for chunk in product_chunks -%}
+    {%- assign chunk_cards = chunk | split: '<!--@card/split-->' -%}
+    {%- for c in chunk_cards -%}
+      {%- if c contains '<!--@c:' -%}
+        {%- assign ch = c | split: '<!--@c:' | last | split: ':c@-->' | first -%}
+        {%- assign key = ',' | append: ch | append: ',' -%}
+        {%- assign wrapped = ',' | append: color_order | append: ',' -%}
+        {%- unless wrapped contains key -%}
+          {%- if color_order == '' -%}{%- assign color_order = ch -%}{%- else -%}{%- assign color_order = color_order | append: ',' | append: ch -%}{%- endif -%}
+        {%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- assign colors = color_order | split: ',' -%}
+  {%- for col in colors -%}
+    {%- assign mark = '<!--@c:' | append: col | append: ':c@-->' -%}
+    {%- for chunk in product_chunks -%}
+      {%- assign chunk_cards = chunk | split: '<!--@card/split-->' -%}
+      {%- for c in chunk_cards -%}
+        {%- if c contains mark -%}{{- c -}}{%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- for chunk in product_chunks -%}
+    {%- assign chunk_cards = chunk | split: '<!--@card/split-->' -%}
+    {%- for c in chunk_cards -%}
+      {%- unless forloop.first -%}
+        {%- if c contains '<' -%}{%- unless c contains '<!--@c:' -%}{{- c -}}{%- endunless -%}{%- endif -%}
+      {%- endunless -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- elsif interleave -%}
   {%- assign product_chunks = cards | split: '<!--@product/split-->' -%}
   {%- for round in (1..60) -%}
     {%- assign emitted = false -%}
