@@ -30,6 +30,7 @@
           "blocks": {}
         },
         "announcement_Promo25": {
+          "disabled": true,
           "type": "_announcement",
           "settings": {
             "text": "<strong>20% OFF DE LANZAMIENTO EN TODA LA TIENDA</strong>",
