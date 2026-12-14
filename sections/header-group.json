@@ -30,10 +30,9 @@
           "blocks": {}
         },
         "announcement_Promo25": {
-          "disabled": true,
           "type": "_announcement",
           "settings": {
-            "text": "<strong>20% OFF DE LANZAMIENTO EN TODA LA TIENDA</strong>",
+            "text": "<strong>10% OFF DE NAVIDAD Y VERANO EN TODA LA TIENDA</strong>",
             "link": "",
             "font": "var(--font-subheading--family)",
             "font_size": "0.75rem",
